@@ -128,7 +128,7 @@ async def generate_chat_responses(message: str, checkpoint_id: Optional[str] = N
         events = graph.astream_events(
             {"messages": [HumanMessage(content=message)]},
             version="v2",
-            config=config
+            config=config 
         )
         
         # First send the checkpoint ID
@@ -196,4 +196,4 @@ async def chat_stream(message: str, checkpoint_id: Optional[str] = Query(None)):
 
 # SSE - server-sent events 
 
-#It's slightly different than web sockets
+#It's means SSE is slightly different than web sockets
