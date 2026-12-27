@@ -1,10 +1,17 @@
 import { useState } from "react"
 
-const InputBar = ({ currentMessage, setCurrentMessage, onSubmit }) => {
+// what this component receives from page.tsx
+type InputBarProps = {
+    currentMessage: string;
+    setCurrentMessage: (value: string) => void;
+    onSubmit: (e: React.FormEvent) => void;
+};
 
-    const handleChange = (e) => {
+const InputBar = ({ currentMessage, setCurrentMessage, onSubmit }: InputBarProps) => {
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setCurrentMessage(e.target.value)
-    }
+};
 
     return (
         <form onSubmit={onSubmit} className="p-4 bg-white">
