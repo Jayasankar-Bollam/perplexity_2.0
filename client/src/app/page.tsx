@@ -71,7 +71,9 @@ const Home = () => {
         ]);
 
         // Create URL with checkpoint ID if it exists
-        let url = ` http://127.0.0.1:8000/chat_stream/${encodeURIComponent(userInput)}`;
+        const API = process.env.NEXT_PUBLIC_API_URL || "https://perplexity-2-0-0pdc.onrender.com";
+        let url = `${API}/chat_stream/${encodeURIComponent(userInput)}`;
+        
         if (checkpointId) {
           url += `?checkpoint_id=${encodeURIComponent(checkpointId)}`;
         }
